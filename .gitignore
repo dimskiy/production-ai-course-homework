@@ -1,0 +1,39 @@
+# Environment files and secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.Python
+*.egg-info/
+build/
+dist/
+
+# Testing and tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+!week_6_stream_processing/avro_example/data/rides.csv
+
+# Local course environments and generated media evidence
+.DEV/
+.venv/
+runs/
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+*/NOTES
