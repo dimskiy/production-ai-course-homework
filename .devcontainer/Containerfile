@@ -1,0 +1,27 @@
+FROM ghcr.io/astral-sh/uv:latest AS UV-IMAGE
+FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
+
+COPY --chown=vscode:vscode --from=UV-IMAGE /uv /uvx /bin/
+RUN uv generate-shell-completion bash > /etc/bash_completion.d/uv
+
+ENV UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    PATH="/opt/venv/bin:/home/vscode/.nebius/bin:${PATH}"
+
+RUN install -d -o vscode -g vscode /opt/venv
+RUN rm -rf /var/lib/apt/lists/*
+
+USER vscode
+WORKDIR /tmp/build
+
+COPY --chown=vscode:vscode pyproject.toml uv.lock* ./
+
+RUN uv sync --all-groups --no-install-project \
+  && uv pip install --python /opt/venv/bin/python ipykernel jupyter notebook \
+  && /opt/venv/bin/python -m ipykernel install --user --name=project-venv --display-name='Python (.venv)'
+
+RUN curl -sSL https://artifacts.nebius.cloud/cli/install.sh | bash
+
+WORKDIR /workspaces
