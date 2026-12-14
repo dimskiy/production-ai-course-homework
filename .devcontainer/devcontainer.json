@@ -16,7 +16,7 @@
     "UV_LINK_MODE": "copy",
     "UV_PROJECT_ENVIRONMENT": "/opt/venv"
   },
-  "postStartCommand": "bash -c 'set -euo pipefail; [ -n \"${NEBIUS_PROJECT_ID:-}\" ] || exit 0; PROFILE=\"${NEBIUS_PROFILE:-nebius-profile}\"; nebius profile list 2>/dev/null | grep -qE \"(^|[[:space:]])${PROFILE}([[:space:]]|$)\" || nebius profile create --profile \"$PROFILE\" --endpoint api.nebius.cloud --federation-endpoint auth.nebius.com --parent-id \"$NEBIUS_PROJECT_ID\"'",
+  "postStartCommand": "bash -c 'set -euo pipefail; [ -n \"${NEBIUS_PROJECT_ID:-}\" ] || exit 0; PROFILE=\"${NEBIUS_PROFILE:-nebius-profile}\"; nebius profile list 2>/dev/null | grep -qE \"(^|[[:space:]])${PROFILE}([[:space:]]|$)\" || nebius profile create --profile \"$NEBIUS_PROFILE\" --endpoint api.nebius.cloud --federation-endpoint auth.nebius.com --parent-id \"$NEBIUS_PROJECT_ID\"'",
   "customizations": {
     "vscode": {
       "extensions": [
