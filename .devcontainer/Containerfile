@@ -19,9 +19,13 @@ WORKDIR /tmp/build
 COPY --chown=vscode:vscode pyproject.toml uv.lock* ./
 
 RUN uv sync --all-groups --no-install-project \
-  && uv pip install --python /opt/venv/bin/python ipykernel jupyter notebook \
+  && uv pip install --python /opt/venv/bin/python \
+    ipykernel \
+    jupyter notebook \
+    nebius-serverless \
   && /opt/venv/bin/python -m ipykernel install --user --name=project-venv --display-name='Python (.venv)'
 
 RUN curl -sSL https://artifacts.nebius.cloud/cli/install.sh | bash
+RUN curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash
 
 WORKDIR /workspaces

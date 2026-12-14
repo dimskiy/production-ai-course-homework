@@ -35,7 +35,8 @@
     8888
   ],
   "mounts": [
-    "source=ai-course-nebius-profile-${devcontainerId},target=/home/vscode/.nebius,type=volume"
+    "source=ai-course-nebius-profile-${devcontainerId},target=/home/vscode/.nebius,type=volume",
+    "source=ai-course-aws-profile-${devcontainerId},target=/home/vscode/.aws,type=volume"
   ],
   "portsAttributes": {
     "8888": {
