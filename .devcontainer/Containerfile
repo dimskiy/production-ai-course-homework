@@ -8,7 +8,7 @@ RUN uv generate-shell-completion bash > /etc/bash_completion.d/uv
 
 ENV UV_LINK_MODE=copy \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
-    PATH="/opt/venv/bin:/home/vscode/.nebius/bin:${PATH}"
+    PATH="/opt/venv/bin:/home/vscode/.nebius/bin:/home/vscode/.local/bin:${PATH}"
 
 RUN install -d -o vscode -g vscode /opt/venv
 RUN rm -rf /var/lib/apt/lists/*
